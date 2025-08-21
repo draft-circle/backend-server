@@ -2,6 +2,8 @@ package com.writerbubble.draftcircle.services.users;
 
 import com.writerbubble.draftcircle.dtos.user.UserDetailDto;
 import com.writerbubble.draftcircle.dtos.user.UserDto;
+import com.writerbubble.draftcircle.exceptions.DuplicateResourceException;
+import com.writerbubble.draftcircle.exceptions.UserTooYoungException;
 import com.writerbubble.draftcircle.models.users.AuthorProfile;
 import com.writerbubble.draftcircle.models.users.User;
 import com.writerbubble.draftcircle.models.users.UserPreferences;
@@ -11,7 +13,11 @@ import jakarta.validation.Valid;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.UUID;
+
 
 
 /**
@@ -19,16 +25,31 @@ import java.util.UUID;
  */
 @Service
 public class EmailVerificationService {
+    private final Clock clock;
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public EmailVerificationService(UserRepository userRepository,
+    public EmailVerificationService(
+        Clock clock,
+        UserRepository userRepository,
                                     BCryptPasswordEncoder passwordEncoder) {
+        this.clock = clock;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
     public UserDetailDto registerUser(@Valid UserDto userDTO) {
+        // Email and username must be unique
+        if (userRepository.existsByEmail(userDTO.getEmail())) {
+            throw new DuplicateResourceException("email", userDTO.getEmail());
+        }
+
+        if (userRepository.existsByUsername(userDTO.getUsername())) {
+            throw new DuplicateResourceException("username", userDTO.getUsername());
+        }
+
+        validateUserAge(userDTO.getDateOfBirth());
+
         String hashedPassword = passwordEncoder.encode(userDTO.getPassword());
 
         User user = new User(
@@ -80,4 +101,17 @@ public class EmailVerificationService {
 
         userRepository.save(user);
     }
+
+    // Utils
+    private void validateUserAge(LocalDate dateOfBirth) {
+        if (dateOfBirth == null) {
+            throw new IllegalArgumentException("La date de naissance est requise");
+        }
+
+        int age = Period.between(dateOfBirth, LocalDate.now(clock)).getYears();
+        if (age < 13) {
+            throw new UserTooYoungException(age);
+        }
+    }
+
 }

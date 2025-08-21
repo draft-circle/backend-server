@@ -33,7 +33,7 @@ public class UserService {
         this.adminManagementService = adminManagementService;
     }
 
-    // Délégation vers EmailVerificationService
+    // EmailVerificationService delegated methods
     public UserDetailDto registerUser(@Valid UserDto userDTO) {
         return emailVerificationService.registerUser(userDTO);
     }
@@ -42,7 +42,7 @@ public class UserService {
         emailVerificationService.activateUser(token);
     }
 
-    // Délégation vers AuthenticationService
+    // AuthenticationService delegated methods
     public boolean checkPassword(String rawPassword, String hashedPassword) {
         return authenticationService.checkPassword(rawPassword, hashedPassword);
     }
@@ -55,7 +55,7 @@ public class UserService {
         authenticationService.logoutUser(username);
     }
 
-    // Délégation vers UserProfileService
+    // UserProfileService delegated methods
     public UserDetailDto getUserByUsername(String username) {
         return userProfileService.getUserByUsername(username);
     }
@@ -72,7 +72,7 @@ public class UserService {
         userProfileService.saveUserPreferences(preferences);
     }
 
-    // Délégation vers AdminManagementService
+    // AdminManagementService delegated methods
     public Page<UserDetailDto> getAllUsers(Pageable pageable) {
         return adminManagementService.getAllUsers(pageable);
     }
