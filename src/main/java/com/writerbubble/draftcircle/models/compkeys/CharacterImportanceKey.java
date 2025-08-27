@@ -2,10 +2,14 @@ package com.writerbubble.draftcircle.models.compkeys;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.io.Serializable;
 import java.util.Objects;
 
+@Setter
+@Getter
 @Embeddable
 public class CharacterImportanceKey implements Serializable {
 
@@ -19,22 +23,6 @@ public class CharacterImportanceKey implements Serializable {
     // hashcode and equals implementation
 
     public CharacterImportanceKey() {
-    }
-
-    public Long getFanficId() {
-        return fanficId;
-    }
-
-    public void setFanficId(Long fanficId) {
-        this.fanficId = fanficId;
-    }
-
-    public Long getCharacterId() {
-        return characterId;
-    }
-
-    public void setCharacterId(Long characterId) {
-        this.characterId = characterId;
     }
 
     @Override

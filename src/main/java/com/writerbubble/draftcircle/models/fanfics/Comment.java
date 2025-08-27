@@ -2,15 +2,20 @@ package com.writerbubble.draftcircle.models.fanfics;
 
 import com.writerbubble.draftcircle.models.base.OwnedBaseEntity;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * <p>Comments on a fanfic chapter.</p>
  *
  * <p>The author can comment on their own works and other authors' works.</p>
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "comments")
 public class Comment extends OwnedBaseEntity {
+    // Getters and setters
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -38,28 +43,4 @@ public class Comment extends OwnedBaseEntity {
         this.content = content;
     }
 
-    // Getters and setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public FanficChapter getFanficChapter() {
-        return fanficChapter;
-    }
-
-    public void setFanficChapter(FanficChapter fanficChapter) {
-        this.fanficChapter = fanficChapter;
-    }
-
-    public String getContent() {
-        return content;
-    }
-
-    public void setContent(String content) {
-        this.content = content;
-    }
 }

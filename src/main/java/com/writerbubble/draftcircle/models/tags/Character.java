@@ -4,6 +4,8 @@ import com.writerbubble.draftcircle.converters.CharacterGenderConverter;
 import com.writerbubble.draftcircle.enums.CharacterGender;
 import com.writerbubble.draftcircle.models.base.OwnedBaseEntity;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * <p>Character model</p>
@@ -12,6 +14,8 @@ import jakarta.persistence.*;
  * flagging the ship's category. The character's importance determines if it's a cameo, a reoccurring
  * character or a major one.</p>
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "characters", indexes = {@Index(name = "idx_character_name", columnList = "name", unique = true)})
 public class Character extends OwnedBaseEntity {
@@ -44,43 +48,4 @@ public class Character extends OwnedBaseEntity {
     public Character() {
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public CharacterGender getGender() {
-        return gender;
-    }
-
-    public void setGender(CharacterGender gender) {
-        this.gender = gender;
-    }
-
-    public boolean isOriginal() {
-        return isOriginal;
-    }
-
-    public void setOriginal(boolean original) {
-        isOriginal = original;
-    }
-
-    public Fandom getFandom() {
-        return fandom;
-    }
-
-    public void setFandom(Fandom fandom) {
-        this.fandom = fandom;
-    }
 }

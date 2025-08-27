@@ -4,12 +4,16 @@ import com.writerbubble.draftcircle.models.fanfics.FanficChapter;
 
 import com.writerbubble.draftcircle.models.tags.Tag;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Objects;
 
 /**
  * <p>The frequency of a tag in a chapter.</p>
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "tag_frequency", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"fanfic_ch_id", "tag_id"})
@@ -28,30 +32,6 @@ public class TagFrequency extends Importance{
     private Tag tag;
 
     public TagFrequency() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public FanficChapter getFanficChapter() {
-        return fanficChapter;
-    }
-
-    public void setFanficChapter(FanficChapter fanficChapter) {
-        this.fanficChapter = fanficChapter;
-    }
-
-    public Tag getTag() {
-        return tag;
-    }
-
-    public void setTag(Tag tag) {
-        this.tag = tag;
     }
 
 

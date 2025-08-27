@@ -5,6 +5,8 @@ import com.writerbubble.draftcircle.models.base.OwnedBaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Objects;
 
@@ -16,6 +18,8 @@ import java.util.Objects;
  * <p>If the tag is explicit (reserved for mature content), it will be hidden from minors and users
  * turning <code>UserPreferences.allowExplicit</code> off.</p>
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "tags", indexes = {@Index(name = "idx_tag_name", columnList = "name", unique = true)})
 public class Tag extends OwnedBaseEntity {
@@ -53,38 +57,6 @@ public class Tag extends OwnedBaseEntity {
         this.name = name;
         this.description = description;
         this.isExplicit = isExplicit;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public boolean isExplicit() {
-        return isExplicit;
-    }
-
-    public void setExplicit(boolean explicit) {
-        isExplicit = explicit;
     }
 
     @Override

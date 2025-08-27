@@ -7,7 +7,7 @@ import com.writerbubble.draftcircle.enums.UserRole;
 import com.writerbubble.draftcircle.repositories.users.AuthorProfileRepository;
 import com.writerbubble.draftcircle.repositories.users.UserPreferencesRepository;
 import com.writerbubble.draftcircle.repositories.users.UserRepository;
-import com.writerbubble.draftcircle.services.UserService;
+import com.writerbubble.draftcircle.services.users.UserServiceImpl;
 import com.writerbubble.draftcircle.validators.MinimumAgeValidator;
 import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
@@ -16,7 +16,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.time.*;
 
@@ -33,7 +32,7 @@ public class UserRepositoryTest {
     private UserRepository userRepository;
 
     @Autowired
-    private UserService userService;
+    private UserServiceImpl userServiceImpl;
 
     @Autowired
     private AuthorProfileRepository authorProfileRepository;
@@ -68,7 +67,7 @@ public class UserRepositoryTest {
     }
 
     private User registerAndFetchUser(UserDto dto) {
-        userService.registerUser(dto);
+        userServiceImpl.registerUser(dto);
         return userRepository.findByUsername(dto.getUsername()).orElseThrow();
     }
 
@@ -81,7 +80,7 @@ public class UserRepositoryTest {
         dto.setPassword("H5BAcj@NM4u@0x");
         dto.setRole(UserRole.NORMAL); // or null if default applies
 
-        userService.registerUser(dto);
+        userServiceImpl.registerUser(dto);
 
         User savedUser = userRepository.findAll().get(0);
         String token = savedUser.getEmailVerificationToken();
@@ -91,7 +90,7 @@ public class UserRepositoryTest {
         assertThat(savedUser.isEmailVerified()).isFalse();
 
         // Activate
-        userService.activateUser(token);
+        userServiceImpl.activateUser(token);
         savedUser = userRepository.findById(savedUser.getId()).orElseThrow();
 
         // After activation
@@ -128,9 +127,9 @@ public class UserRepositoryTest {
         UserDto user1 = createUserDto("user1", "duplicate@example.com", "H5BAcj@NM4u@0x", LocalDate.of(1990, Month.JANUARY, 1), UserRole.NORMAL);
         UserDto user2 = createUserDto("user2", "duplicate@example.com", "wi)9%xnZfW$hWf", LocalDate.of(1992, Month.MARCH, 3), UserRole.NORMAL);
 
-        userService.registerUser(user1);
+        userServiceImpl.registerUser(user1);
 
-        assertThatThrownBy(() -> userService.registerUser(user2))
+        assertThatThrownBy(() -> userServiceImpl.registerUser(user2))
             .isInstanceOf(Exception.class); // Adjust to the expected exception
     }
 
@@ -138,7 +137,7 @@ public class UserRepositoryTest {
     void testFindByUsername() {
         UserDto dto = createUserDto("findme", "findme@example.com", "wi)9%xnZfW$hWf", LocalDate.of(1989, Month.JULY, 23), UserRole.NORMAL);
 
-        userService.registerUser(dto);
+        userServiceImpl.registerUser(dto);
 
         User foundUser = userRepository.findByUsername("findme").orElse(null);
 
@@ -153,7 +152,7 @@ public class UserRepositoryTest {
         UserDto dto = createUserDto("baby_user", "baby@example.com", "wi)9%xnZfW$hWf",
             tooYoung, UserRole.NORMAL);
 
-        assertThatThrownBy(() -> userService.registerUser(dto))
+        assertThatThrownBy(() -> userServiceImpl.registerUser(dto))
             .isInstanceOf(Exception.class); // Adjust to ConstraintViolationException if needed
     }
 
@@ -183,7 +182,7 @@ public class UserRepositoryTest {
     void testDefaultUserRole() {
         UserDto dto = createUserDto("default_role_user", "default@example.com", "wi)9%xnZfW$hWf", LocalDate.of(1995, Month.MAY, 5), null);
 
-        assertThatThrownBy(() -> userService.registerUser(dto))
+        assertThatThrownBy(() -> userServiceImpl.registerUser(dto))
             .isInstanceOf(ConstraintViolationException.class)
             .hasMessageContaining("Role is required");
     }
@@ -196,14 +195,14 @@ public class UserRepositoryTest {
         dto.setPassword("H5BAcj@NM4u@0x");
         dto.setDateOfBirth(LocalDate.of(1990, Month.JUNE, 1));
 
-        userService.registerUser(dto);
+        userServiceImpl.registerUser(dto);
 
         User user = userRepository.findAll().get(0);
         assertThat(user.isActive()).isFalse();
         assertThat(user.getAuthorProfile()).isNull();
         assertThat(user.getUserPreferences()).isNull();
 
-        userService.activateUser(user.getEmailVerificationToken());
+        userServiceImpl.activateUser(user.getEmailVerificationToken());
         User activated = userRepository.findById(user.getId()).orElseThrow();
 
         assertThat(activated.isActive()).isTrue();

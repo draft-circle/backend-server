@@ -1,4 +1,4 @@
-package com.writerbubble.draftcircle.services;
+package com.writerbubble.draftcircle.services.fanfic;
 
 
 import com.writerbubble.draftcircle.enums.UserRole;

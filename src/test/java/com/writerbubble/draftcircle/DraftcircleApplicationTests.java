@@ -2,8 +2,7 @@ package com.writerbubble.draftcircle;
 
 import com.writerbubble.draftcircle.config.AppConfig;
 import com.writerbubble.draftcircle.controllers.PingController;
-import com.writerbubble.draftcircle.services.UserService;
-import com.writerbubble.draftcircle.services.users.EmailVerificationService;
+import com.writerbubble.draftcircle.services.users.UserServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -31,8 +30,7 @@ class DraftcircleApplicationTests {
 
     @Test
     void applicationContextContainsExpectedBeans() {
-        assertThat(applicationContext.getBean(UserService.class)).isNotNull();
-        assertThat(applicationContext.getBean(EmailVerificationService.class)).isNotNull();
+        assertThat(applicationContext.getBean(UserServiceImpl.class)).isNotNull();
     }
 
 

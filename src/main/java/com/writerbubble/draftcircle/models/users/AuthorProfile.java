@@ -6,6 +6,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -16,10 +18,13 @@ import java.util.List;
  * Represents the public author profile associated with a single user.
  * Contains author bio, social accounts, profile picture, and fanfics.
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "author_profiles", indexes = @Index(name = "idx_author_user", columnList = "user_id", unique = true))
 public class AuthorProfile extends BaseEntity {
 
+    // Getters and Setters
     /**
      * The ID of the author.
      */
@@ -90,32 +95,6 @@ public class AuthorProfile extends BaseEntity {
         }
     }
 
-
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-
-    public SocialAccount getSocialAccount() { return socialAccount; }
-    public void setSocialAccount(SocialAccount socialAccount) { this.socialAccount = socialAccount; }
-
-    public String getProfilePictureUrl() { return profilePictureUrl; }
-    public void setProfilePictureUrl(String profilePictureUrl) { this.profilePictureUrl = profilePictureUrl; }
-
-    public String getPronouns() { return pronouns; }
-    public void setPronouns(String pronouns) { this.pronouns = pronouns; }
-
-
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
-
-    public List<FanficDescription> getWrittenFanfics() { return writtenFanfics; }
-    public void setWrittenFanfics(List<FanficDescription> writtenFanfics) { this.writtenFanfics = writtenFanfics; }
 
     // Relationship management
     public void addFanfic(FanficDescription fanfic) {

@@ -15,7 +15,7 @@ import java.time.ZoneOffset;
 @EnableJpaAuditing(auditorAwareRef = "auditorProvider")
 public class AppConfig {
     @Bean
-    public BCryptPasswordEncoder passwordEncoder() {
+    @Deprecated public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 

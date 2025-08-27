@@ -3,12 +3,16 @@ package com.writerbubble.draftcircle.models.tags.metrics;
 import com.writerbubble.draftcircle.models.fanfics.FanficChapter;
 import com.writerbubble.draftcircle.models.tags.Ship;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Objects;
 
 /**
  * <p>Importance of a ship in a fanfic</p>
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "ship_importance", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"fanfic_ch_id", "ship_id"})
@@ -27,30 +31,6 @@ public class ShipImportance extends Importance{
     private Ship ship;
 
     public ShipImportance() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public FanficChapter getFanficChapter() {
-        return fanficChapter;
-    }
-
-    public void setFanficChapter(FanficChapter fanficChapter) {
-        this.fanficChapter = fanficChapter;
-    }
-
-    public Ship getShip() {
-        return ship;
-    }
-
-    public void setShip(Ship ship) {
-        this.ship = ship;
     }
 
     @Override

@@ -3,10 +3,10 @@ package com.writerbubble.draftcircle.users;
 import com.writerbubble.draftcircle.dtos.user.UserDetailDto;
 import com.writerbubble.draftcircle.dtos.user.UserDto;
 import com.writerbubble.draftcircle.exceptions.DuplicateResourceException;
-import com.writerbubble.draftcircle.exceptions.UserTooYoungException;
+import com.writerbubble.draftcircle.exceptions.users.UserTooYoungException;
 import com.writerbubble.draftcircle.models.users.User;
 import com.writerbubble.draftcircle.repositories.users.UserRepository;
-import com.writerbubble.draftcircle.services.UserService;
+import com.writerbubble.draftcircle.services.users.UserServiceImpl;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +37,7 @@ public class UserCreationTest {
     private Clock clock;
 
     @Autowired
-    private UserService userService;
+    private UserServiceImpl userServiceImpl;
 
     @Autowired
     private UserRepository userRepository;
@@ -61,7 +61,7 @@ public class UserCreationTest {
         userCreate.setPassword("H5BAcj@NM4u@0x");
 
         // Creating the user with our service method
-        UserDetailDto userDetails = userService.registerUser(userCreate);
+        UserDetailDto userDetails = userServiceImpl.registerUser(userCreate);
 
         // Assert stuff
         assertThat(userDetails.getUsername()).isEqualTo("brand_new_owl_06");
@@ -72,7 +72,7 @@ public class UserCreationTest {
         assertThat(userDb.getId()).isEqualTo(1L);
         assertThat(userDb.isActive()).isFalse();
 
-        userService.activateUser(userDb.getEmailVerificationToken());
+        userServiceImpl.activateUser(userDb.getEmailVerificationToken());
         assertThat(userRepository.findById(userDb.getId()).orElseThrow().isActive()).isTrue();
 
         // Let's make sure our user has the right to see explicit tags
@@ -102,7 +102,7 @@ public class UserCreationTest {
         // Assert that the registration process throws a validation exception
         assertThrows(
                 UserTooYoungException.class,
-                () -> userService.registerUser(userCreate)
+                () -> userServiceImpl.registerUser(userCreate)
         );
     }
 
@@ -127,7 +127,7 @@ public class UserCreationTest {
         // Assert that the registration process throws a validation exception
         assertThrows(
                 jakarta.validation.ConstraintViolationException.class,
-                () -> userService.registerUser(userCreate)
+                () -> userServiceImpl.registerUser(userCreate)
         );
     }
 
@@ -149,7 +149,7 @@ public class UserCreationTest {
         userCreate.setPassword("Secure@Password123");
 
         // Attempt to register the user
-        UserDetailDto userDetails = userService.registerUser(userCreate);
+        UserDetailDto userDetails = userServiceImpl.registerUser(userCreate);
 
         // Verify registration was successful
         assertThat(userDetails.getUsername()).isEqualTo("elijah_sama");
@@ -160,7 +160,7 @@ public class UserCreationTest {
         assertThat(userDb.isActive()).isFalse();
 
         // Activate user and verify activation
-        userService.activateUser(userDb.getEmailVerificationToken());
+        userServiceImpl.activateUser(userDb.getEmailVerificationToken());
         assertThat(userRepository.findById(userDb.getId()).orElseThrow().isActive()).isTrue();
     }
 
@@ -183,7 +183,7 @@ public class UserCreationTest {
         // Assert that the registration process throws a validation exception
         assertThrows(
                 jakarta.validation.ConstraintViolationException.class,
-                () -> userService.registerUser(userCreate)
+                () -> userServiceImpl.registerUser(userCreate)
         );
     }
 
@@ -210,7 +210,7 @@ public class UserCreationTest {
             userCreate.setUsername(username);
             assertThrows(
                 jakarta.validation.ConstraintViolationException.class,
-                () -> userService.registerUser(userCreate)
+                () -> userServiceImpl.registerUser(userCreate)
             );
         }
 
@@ -222,7 +222,7 @@ public class UserCreationTest {
             userCreate.setUsername(username);
             assertThrows(
                 jakarta.validation.ConstraintViolationException.class,
-                () -> userService.registerUser(userCreate)
+                () -> userServiceImpl.registerUser(userCreate)
             );
         }
 
@@ -236,7 +236,7 @@ public class UserCreationTest {
             userCreate.setUsername(username);
             assertThrows(
                 jakarta.validation.ConstraintViolationException.class,
-                () -> userService.registerUser(userCreate)
+                () -> userServiceImpl.registerUser(userCreate)
             );
         }
 
@@ -244,13 +244,13 @@ public class UserCreationTest {
         userCreate.setUsername(null);
         assertThrows(
             jakarta.validation.ConstraintViolationException.class,
-            () -> userService.registerUser(userCreate)
+            () -> userServiceImpl.registerUser(userCreate)
         );
 
         userCreate.setUsername("  ");
         assertThrows(
             jakarta.validation.ConstraintViolationException.class,
-            () -> userService.registerUser(userCreate)
+            () -> userServiceImpl.registerUser(userCreate)
         );
     }
 
@@ -282,7 +282,7 @@ public class UserCreationTest {
             userCreate.setUsername(newUsername);
             userCreate.setEmail(newEmail);
             // should not return any exception
-            UserDetailDto userDetails = userService.registerUser(userCreate);
+            UserDetailDto userDetails = userServiceImpl.registerUser(userCreate);
 
             // Verify registration was successful
             assertThat(userDetails.getUsername()).isEqualTo(newUsername);
@@ -307,7 +307,7 @@ public class UserCreationTest {
         firstUser.setPassword("Valid@Password123");
 
         // Register first user successfully
-        UserDetailDto firstUserDetails = userService.registerUser(firstUser);
+        UserDetailDto firstUserDetails = userServiceImpl.registerUser(firstUser);
         assertThat(firstUserDetails.getUsername()).isEqualTo("first_user");
 
         // Create second user with same email
@@ -320,7 +320,7 @@ public class UserCreationTest {
         // Assert that registering second user throws exception
         assertThrows(
             DuplicateResourceException.class,
-            () -> userService.registerUser(secondUser)
+            () -> userServiceImpl.registerUser(secondUser)
         );
     }
 
@@ -341,7 +341,7 @@ public class UserCreationTest {
         firstUser.setPassword("Valid@Password123");
 
         // Make sure best_writer was successfully registered successfully
-        UserDetailDto firstUserDetails = userService.registerUser(firstUser);
+        UserDetailDto firstUserDetails = userServiceImpl.registerUser(firstUser);
         assertThat(firstUserDetails.getUsername()).isEqualTo("best_writer");
 
         // Create second user with same email
@@ -354,7 +354,7 @@ public class UserCreationTest {
         // Assert that registering second user throws exception
         assertThrows(
             DuplicateResourceException.class,
-            () -> userService.registerUser(secondUser)
+            () -> userServiceImpl.registerUser(secondUser)
         );
     }
 }

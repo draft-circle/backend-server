@@ -8,6 +8,8 @@ import com.writerbubble.draftcircle.models.tags.metrics.TagFrequency;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Set;
 
@@ -18,6 +20,8 @@ import java.util.Set;
  * <p>If the chapter exceptionally has explicit content, marks it as such.</p>
  * <p>A chapter with restricted access means you must be logged in to read and comment.</p>
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "fanfic_chapters", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"fanfic_description_id", "number"})
@@ -104,102 +108,6 @@ public class FanficChapter extends OwnedBaseEntity {
     Set<ShipImportance> ships;
 
     public FanficChapter() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public FanficDescription getFanficDescription() {
-        return fanficDescription;
-    }
-
-    public void setFanficDescription(FanficDescription fanficDescription) {
-        this.fanficDescription = fanficDescription;
-    }
-
-    public int getNumber() {
-        return number;
-    }
-
-    public void setNumber(int number) {
-        this.number = number;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getContent() {
-        return content;
-    }
-
-    public void setContent(String content) {
-        this.content = content;
-    }
-
-    public String getAuthorNotesTop() {
-        return authorNotesTop;
-    }
-
-    public void setAuthorNotesTop(String authorNotesTop) {
-        this.authorNotesTop = authorNotesTop;
-    }
-
-    public String getAuthorNotesBottom() {
-        return authorNotesBottom;
-    }
-
-    public void setAuthorNotesBottom(String authorNotesBottom) {
-        this.authorNotesBottom = authorNotesBottom;
-    }
-
-    public boolean isExplicit() {
-        return isExplicit;
-    }
-
-    public void setExplicit(boolean explicit) {
-        isExplicit = explicit;
-    }
-
-    public boolean isRestricted() {
-        return isRestricted;
-    }
-
-    public void setRestricted(boolean restricted) {
-        isRestricted = restricted;
-    }
-
-    public Set<CharacterImportance> getCharacters() {
-        return characters;
-    }
-
-    public void setCharacters(Set<CharacterImportance> characters) {
-        this.characters = characters;
-    }
-
-    public Set<TagFrequency> getTags() {
-        return tags;
-    }
-
-    public void setTags(Set<TagFrequency> tags) {
-        this.tags = tags;
-    }
-
-    public Set<ShipImportance> getShips() {
-        return ships;
-    }
-
-    public void setShips(Set<ShipImportance> ships) {
-        this.ships = ships;
     }
 
     // Util methods

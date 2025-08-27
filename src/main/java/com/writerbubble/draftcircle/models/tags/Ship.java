@@ -4,6 +4,8 @@ import com.writerbubble.draftcircle.converters.CharacterRelationTypeConverter;
 import com.writerbubble.draftcircle.enums.CharacterRelationType;
 import com.writerbubble.draftcircle.models.base.OwnedBaseEntity;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * <p>The ship model</p>
@@ -18,6 +20,8 @@ import jakarta.persistence.*;
  * if it's not advised as per the fandom's convention codes.</p>
  *
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "ships")
 public class Ship extends OwnedBaseEntity {
@@ -54,46 +58,6 @@ public class Ship extends OwnedBaseEntity {
     private boolean tbDynamicsEnabled = false;
 
     public Ship() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public CharacterRelationType getRelationType() {
-        return relationType;
-    }
-
-    public void setRelationType(CharacterRelationType relationType) {
-        this.relationType = relationType;
-    }
-
-    public Character getFirstCharacter() {
-        return firstCharacter;
-    }
-
-    public void setFirstCharacter(Character firstCharacter) {
-        this.firstCharacter = firstCharacter;
-    }
-
-    public Character getSecondCharacter() {
-        return secondCharacter;
-    }
-
-    public void setSecondCharacter(Character secondCharacter) {
-        this.secondCharacter = secondCharacter;
-    }
-
-    public boolean isTbDynamicsEnabled() {
-        return tbDynamicsEnabled;
-    }
-
-    public void setTbDynamicsEnabled(boolean tbDynamicsEnabled) {
-        this.tbDynamicsEnabled = tbDynamicsEnabled;
     }
 
     // Computed fields (not persisted)

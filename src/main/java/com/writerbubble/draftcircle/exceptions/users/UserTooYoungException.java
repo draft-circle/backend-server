@@ -1,6 +1,8 @@
-package com.writerbubble.draftcircle.exceptions;
+package com.writerbubble.draftcircle.exceptions.users;
 
-
+/**
+ * Thrown when the user is too young to register.
+ */
 public class UserTooYoungException extends RuntimeException {
 
     public UserTooYoungException() {

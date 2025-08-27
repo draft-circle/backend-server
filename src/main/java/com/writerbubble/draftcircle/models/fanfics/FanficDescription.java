@@ -22,6 +22,8 @@ import java.util.stream.Collectors;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * <p>The metadata of a fanfic</p>
@@ -45,12 +47,15 @@ import jakarta.validation.constraints.Size;
  *
  * <p>A fanfic with restricted access means you must be logged in to read and comment.</p>
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "fanfics", indexes = {
     @Index(name = "idx_fanfic_author", columnList = "author_id"),
     @Index(name = "idx_fanfic_rating", columnList = "rating")
 })
 public class FanficDescription extends OwnedBaseEntity {
+    // Getters and Setters
     /**
      * Unique identifier for the fanfic.
      */
@@ -160,103 +165,6 @@ public class FanficDescription extends OwnedBaseEntity {
         this.fandoms = fandoms;
     }
 
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-
-    public AuthorProfile getAuthor() {
-        return author;
-    }
-
-    public void setAuthor(AuthorProfile author) {
-        this.author = author;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getCoverImageLink() {
-        return coverImageLink;
-    }
-
-    public void setCoverImageLink(String coverImageLink) {
-        this.coverImageLink = coverImageLink;
-    }
-
-    public FanficStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(FanficStatus status) {
-        this.status = status;
-    }
-
-    public int getViewCount() {
-        return viewCount;
-    }
-
-    public void setViewCount(int viewCount) {
-        this.viewCount = viewCount;
-    }
-
-    public FanficRating getRating() {
-        return rating;
-    }
-
-    public void setRating(FanficRating rating) {
-        this.rating = rating;
-    }
-
-    public Language getLanguage() {
-        return language;
-    }
-
-    public void setLanguage(Language language) {
-        this.language = language;
-    }
-
-    public FanficAccessLevel getAccessLevel() {
-        return accessLevel;
-    }
-
-    public void setAccessLevel(FanficAccessLevel accessLevel) {
-        this.accessLevel = accessLevel;
-    }
-
-    public List<FanficChapter> getChapters() {
-        return chapters;
-    }
-
-    public void setChapters(List<FanficChapter> chapters) {
-        this.chapters = chapters;
-    }
-
-    public List<Fandom> getFandoms() {
-        return fandoms;
-    }
-
-    public void setFandoms(List<Fandom> fandoms) {
-        this.fandoms = fandoms;
-    }
 
     // Util methods
 

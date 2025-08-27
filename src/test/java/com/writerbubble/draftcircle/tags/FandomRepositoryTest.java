@@ -4,7 +4,7 @@ import com.writerbubble.draftcircle.config.AppConfig;
 import com.writerbubble.draftcircle.enums.FandomCategories;
 import com.writerbubble.draftcircle.models.tags.Fandom;
 import com.writerbubble.draftcircle.repositories.tags.FandomRepository;
-import com.writerbubble.draftcircle.services.UserService;
+import com.writerbubble.draftcircle.services.users.UserServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
@@ -19,7 +19,7 @@ import java.util.TreeSet;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
-@Import({AppConfig.class, UserService.class})
+@Import({AppConfig.class, UserServiceImpl.class})
 @EntityScan("com.writerbubble.draftcircle.models")
 @ActiveProfiles("test")
 public class FandomRepositoryTest {

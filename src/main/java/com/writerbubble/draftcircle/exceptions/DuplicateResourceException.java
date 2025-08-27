@@ -1,8 +1,11 @@
 package com.writerbubble.draftcircle.exceptions;
 
+import lombok.Getter;
+
 /**
  * <p>Used to indicate an item with the same resource has already been found in the persistence source.</p>
  */
+@Getter
 public class DuplicateResourceException extends RuntimeException {
     private final String field;
     private final String value;
@@ -13,11 +16,4 @@ public class DuplicateResourceException extends RuntimeException {
         this.value = value;
     }
 
-    public String getField() {
-        return field;
-    }
-
-    public String getValue() {
-        return value;
-    }
 }

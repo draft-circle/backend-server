@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.writerbubble.draftcircle.models.base.BaseEntity;
 import com.writerbubble.draftcircle.models.fanfics.FanficDescription;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
@@ -14,9 +16,12 @@ import java.util.Set;
  * <p>The user's personal preferences.</p>
  * <p>Only the current user can access and modify those.</p>
  */
+@Setter
+@Getter
 @Entity
 @Table(name = "user_preferences")
 public class UserPreferences extends BaseEntity {
+    // Getters and Setters
     /**
      * <p>The ID of the object.</p>
      */
@@ -40,6 +45,7 @@ public class UserPreferences extends BaseEntity {
     private boolean allowExplicit;
 
     // Muted content
+    // Muted content getters and setters
     /**
      * <p>List of muted tags.</p>
      * <p>Browsing for fics on the main page or during a search will automatically exclude these tags from the
@@ -81,6 +87,7 @@ public class UserPreferences extends BaseEntity {
     private Set<String> mutedShips = new HashSet<>();
 
     // Bookmarked and favorite content
+    // Bookmarked and favorite content getters and setters
     /**
      * <p>List of bookmarked fanfics.</p>
      * <p>Bookmarked stories are sorted by their latest update and provide easy access to the stories the author
@@ -136,6 +143,7 @@ public class UserPreferences extends BaseEntity {
     private Set<String> favoriteShips = new HashSet<>();
 
     // User relationships
+    // User relationships getters and setters
     /**
      * <p>List of user blocked by the current user.</p>
      * <p>The current user won't see their works, and the blocked users themselves can't bookmark, interact, comment
@@ -169,58 +177,6 @@ public class UserPreferences extends BaseEntity {
         this.allowExplicit = !user.isMinor(clock); // one-time enforcement
     }
 
-
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
-
-    // Muted content getters and setters
-    public Set<String> getMutedTags() { return mutedTags; }
-    public void setMutedTags(Set<String> mutedTags) { this.mutedTags = mutedTags; }
-
-    public Set<String> getMutedFandoms() { return mutedFandoms; }
-    public void setMutedFandoms(Set<String> mutedFandoms) { this.mutedFandoms = mutedFandoms; }
-
-    public Set<String> getMutedCharacters() { return mutedCharacters; }
-    public void setMutedCharacters(Set<String> mutedCharacters) { this.mutedCharacters = mutedCharacters; }
-
-    public Set<String> getMutedShips() { return mutedShips; }
-    public void setMutedShips(Set<String> mutedShips) { this.mutedShips = mutedShips; }
-
-    // Bookmarked and favorite content getters and setters
-    public Set<FanficDescription> getBookmarkedStories() { return bookmarkedStories; }
-    public void setBookmarkedStories(Set<FanficDescription> bookmarkedStories) { this.bookmarkedStories = bookmarkedStories; }
-
-    public Set<String> getFavoriteTags() { return favoriteTags; }
-    public void setFavoriteTags(Set<String> favoriteTags) { this.favoriteTags = favoriteTags; }
-
-    public Set<String> getFavoriteFandoms() { return favoriteFandoms; }
-    public void setFavoriteFandoms(Set<String> favoriteFandoms) { this.favoriteFandoms = favoriteFandoms; }
-
-    public Set<String> getFavoriteCharacters() { return favoriteCharacters; }
-    public void setFavoriteCharacters(Set<String> favoriteCharacters) { this.favoriteCharacters = favoriteCharacters; }
-
-    public Set<String> getFavoriteShips() { return favoriteShips; }
-    public void setFavoriteShips(Set<String> favoriteShips) { this.favoriteShips = favoriteShips; }
-
-    // User relationships getters and setters
-    public Set<User> getBlockedUsers() { return blockedUsers; }
-    public void setBlockedUsers(Set<User> blockedUsers) { this.blockedUsers = blockedUsers; }
-
-    public Set<User> getFriends() { return friends; }
-    public void setFriends(Set<User> friends) { this.friends = friends; }
-
-    public boolean isAllowExplicit() {
-        return allowExplicit;
-    }
-
-    public void setAllowExplicit(boolean allowExplicit) {
-        this.allowExplicit = allowExplicit;
-    }
 
     @Override
     public boolean equals(Object o) {

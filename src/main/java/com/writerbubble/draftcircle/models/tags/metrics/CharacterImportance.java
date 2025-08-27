@@ -3,9 +3,13 @@ package com.writerbubble.draftcircle.models.tags.metrics;
 import com.writerbubble.draftcircle.models.fanfics.FanficChapter;
 import com.writerbubble.draftcircle.models.tags.Character;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Objects;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "character_importance", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"fanfic_ch_id", "character_id"})
@@ -24,30 +28,6 @@ public class CharacterImportance extends Importance{
     private Character character;
 
     public CharacterImportance() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public FanficChapter getFanficChapter() {
-        return fanficChapter;
-    }
-
-    public void setFanficChapter(FanficChapter fanficChapter) {
-        this.fanficChapter = fanficChapter;
-    }
-
-    public Character getCharacter() {
-        return character;
-    }
-
-    public void setCharacter(Character character) {
-        this.character = character;
     }
 
     @Override

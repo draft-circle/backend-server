@@ -3,9 +3,13 @@ package com.writerbubble.draftcircle.models.users;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.Pattern;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
 @Embeddable
 public class SocialAccount {
+    // Getters and Setters
     @Column(name = "twitter_handle")
     private String twitterHandle;
 
@@ -18,6 +22,7 @@ public class SocialAccount {
     @Column(name = "ao3_username")
     private String ao3Username;
 
+    @Setter
     @Pattern(
         regexp = "^(https?://)?([\\w-]+\\.)+[\\w-]+(:\\d+)?(/\\S*)?$",
         message = "Website must be a valid URL"
@@ -34,19 +39,12 @@ public class SocialAccount {
         return baseUrl + handle.replaceAll("^@", ""); // remove '@' if user types it
     }
 
-    // Getters and Setters
-    public String getTwitterHandle() { return twitterHandle; }
     public void setTwitterHandle(String twitterHandle) { this.twitterHandle = formatHandle("https://twitter.com/", twitterHandle); }
 
-    public String getInstagramHandle() { return instagramHandle; }
     public void setInstagramHandle(String instagramHandle) { this.instagramHandle = formatHandle("https://instagram.com/", instagramHandle); }
 
-    public String getTumblrHandle() { return tumblrHandle; }
     public void setTumblrHandle(String tumblrHandle) { this.tumblrHandle = formatHandle("https://tumblr.com/", tumblrHandle); }
 
-    public String getAo3Username() { return ao3Username; }
     public void setAo3Username(String ao3Username) { this.ao3Username = formatHandle("https://archiveofourown.org/users/", ao3Username); }
 
-    public String getWebsiteUrl() { return websiteUrl; }
-    public void setWebsiteUrl(String websiteUrl) { this.websiteUrl = websiteUrl; }
 }

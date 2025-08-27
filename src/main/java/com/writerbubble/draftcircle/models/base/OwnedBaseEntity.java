@@ -4,12 +4,14 @@ import com.writerbubble.draftcircle.models.users.User;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MappedSuperclass;
+import lombok.Getter;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.LastModifiedBy;
 
 /**
  * An abstract base class for auditable entities with ownership information.
  */
+@Getter
 @MappedSuperclass
 public abstract class OwnedBaseEntity extends BaseEntity {
 
@@ -23,11 +25,4 @@ public abstract class OwnedBaseEntity extends BaseEntity {
     @JoinColumn(name = "updated_by")
     protected User updatedBy;
 
-    public User getCreatedBy() {
-        return createdBy;
-    }
-
-    public User getUpdatedBy() {
-        return updatedBy;
-    }
 }

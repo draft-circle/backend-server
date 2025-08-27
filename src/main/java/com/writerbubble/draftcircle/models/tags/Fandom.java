@@ -6,6 +6,7 @@ import com.writerbubble.draftcircle.models.base.OwnedBaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -26,6 +27,7 @@ import java.util.TreeSet;
  * <p>Regular users can submit their fandom suggestions from the suggestion box.</p>
  * <p>Anybody can see fandoms as well as the detail per ID.</p>
  */
+@Getter
 @Entity
 @Table(name = "fandoms", indexes = {
         @Index(name = "idx_fandom_name", columnList = "name")
@@ -84,32 +86,16 @@ public class Fandom extends OwnedBaseEntity {
 
     // Getters and setters
 
-    public Long getId() {
-        return id;
-    }
-
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public void setName(String name) {
         this.name = name;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public Set<FandomCategories> getCategories() {
-        return categories;
     }
 
     public void setCategories(TreeSet<FandomCategories> categories) {
@@ -118,10 +104,6 @@ public class Fandom extends OwnedBaseEntity {
 
     public void setCategories(Set<FandomCategories> categories) {
         this.categories = categories;
-    }
-
-    public Set<Character> getCharacters() {
-        return characters;
     }
 
     public void setCharacters(Set<Character> characters) {
